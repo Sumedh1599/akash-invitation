@@ -1,0 +1,101 @@
+@font-face{font-family:Script;src:url(fonts/script.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Corm;src:url(fonts/serif.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:Corm;src:url(fonts/serif-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--gold:#7a3f00;--line:#b98f3d;--ink:#4a2106;--paper:#fdf6ec}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:#f4e3da}
+body{font-variant-numeric:lining-nums;font-family:Corm,Georgia,serif;font-weight:500;font-size:18px;color:var(--ink);min-height:100svh;overflow-x:hidden}
+/* rich pastel wash: blush, peach, lilac, sage on ivory */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse 90% 45% at 0 0,#f4c9cf,transparent),radial-gradient(ellipse 80% 45% at 100% 12%,#cfd9ee,transparent),radial-gradient(ellipse 90% 50% at 100% 100%,#cfe0cf,transparent),radial-gradient(ellipse 80% 45% at 0 85%,#e2d3ee,transparent),radial-gradient(ellipse 70% 40% at 50% 48%,#fffaf0,transparent),#f8e6da}
+body.closed{overflow:hidden;height:100svh}
+#effects{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+/* desktop shows the same phone column */
+#invite{max-width:430px;margin:0 auto}
+/* gatefold card cover: the two leaves are its front flaps; the curtain stage shows behind them */
+#cover{position:fixed;inset:0;z-index:5;overflow:hidden}
+#cover[hidden]{display:none}
+#card{position:absolute;inset:0;display:grid;place-items:center;perspective:1600px}
+#stage{position:relative;transform-style:preserve-3d}
+.leaf{position:absolute;top:0;bottom:0;transform-style:preserve-3d;will-change:transform}
+.leaf.left{left:0;transform-origin:left center}.leaf.right{right:0;transform-origin:right center}
+.leaf canvas{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden}
+.leaf .face{transform:translateZ(.6px)}.leaf .shade{transform:translateZ(1px);opacity:0}
+.leaf .back{transform:rotateY(180deg) translateZ(.6px)}.leaf .backshade{transform:rotateY(180deg) translateZ(1px);opacity:.5}
+#open{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.opened #open{pointer-events:none}
+.panel{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;padding:48px 24px;min-height:55svh}
+/* first screen: text on the open stage, curtain canvas above it */
+.hero{position:relative;height:100svh;min-height:480px;overflow:hidden;text-align:center}
+#bloom{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.words{position:absolute;inset:4% 5% 9%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(1.5svh,14px)}
+/* deep colours with a light halo: readable on every background */
+.gold{color:#7a3f00}
+.hero,.panel,footer{text-shadow:0 1px 0 #fff,0 0 8px #fff,0 3px 10px #5a2a0740}
+h1{font:700 clamp(44px,min(17vw,10svh),76px)/1.12 Script,cursive;overflow-wrap:anywhere}
+h1 span{display:block;padding:0 .15em}h1 span:last-child{padding-bottom:.16em}h1 em{display:block;font:700 .55em/1 Script,cursive}
+h2{font:700 34px Script,cursive;color:var(--gold)}
+.msg{font-size:clamp(16px,min(4.6vw,2.6svh),21px);line-height:1.25;max-width:20ch}
+.date{white-space:nowrap;font-weight:700;font-size:clamp(21px,min(6.4vw,3.6svh),29px);letter-spacing:.06em;color:#4a2106}
+.time{font-weight:700;font-size:clamp(16px,min(4.8vw,2.7svh),22px);letter-spacing:.1em;color:#4a2106}
+.venue{font-size:clamp(17px,min(5vw,2.9svh),23px);line-height:1.25;font-weight:700}
+.venue span{display:block}
+#count{display:flex;justify-content:center;gap:min(2.4vw,10px);margin-top:min(1.2svh,12px)}
+#count div{width:min(18vw,74px);padding:min(1.3svh,11px) 0 min(1svh,8px);border-radius:14px;background:linear-gradient(160deg,#8f4a0c,#5a2504);color:#fff4d6;text-shadow:none;box-shadow:0 8px 18px #5a250455,inset 0 1px 0 #ffd98a66}
+#count b{display:block;font-size:clamp(24px,min(7.6vw,4svh),32px);line-height:1;font-weight:700;font-variant-numeric:tabular-nums lining-nums}
+#count small{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#ffe2a6}
+#count p{font-size:20px;font-weight:700}
+#down{position:absolute;z-index:2;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));translate:-50% 0;width:56px;height:52px;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:bob 1.4s ease-in-out infinite;opacity:0;pointer-events:none;transition:opacity .8s}
+#down.show{opacity:1;pointer-events:auto}
+#down span{width:16px;height:16px;margin-top:-7px;border:solid #7a5312;border-width:0 3px 3px 0;rotate:45deg}
+@keyframes bob{50%{transform:translateY(7px)}}
+#events{display:flex;flex-direction:column;gap:18px;width:100%;max-width:340px}
+.event{line-height:1.7}
+.event h3{font-weight:400;font:400 32px Script,cursive;font-size:32px;color:var(--gold)}
+.event .row{display:flex;gap:10px;margin-top:12px}
+.btn{display:flex;align-items:center;justify-content:center;flex:1;min-height:48px;width:100%;max-width:300px;padding:10px 18px;border:0;border-radius:999px;color:var(--gold);background:#ffffffa6;box-shadow:0 4px 14px #7a531226;font:700 17px Corm,Georgia,serif;text-decoration:none;cursor:pointer}
+.panel>.btn{flex:none}
+.btn.solid{background:var(--gold);color:var(--paper)}
+#music{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:6;width:48px;height:48px;border-radius:50%;border:0;box-shadow:0 4px 14px #7a531240;background:var(--paper);color:var(--gold);font-size:22px}
+#music[hidden]{display:none}#music[aria-pressed=false]{opacity:.5}
+/* opening motion: each item unfolds downward from its top edge */
+.reveal,.fold{opacity:0;transform:perspective(700px) rotateX(-88deg) translateY(18px);transform-origin:50% 0;transition:opacity .8s var(--d,0s),transform 1s cubic-bezier(.2,.9,.3,1.15) var(--d,0s)}
+.reveal.show,.fold.show{opacity:1;transform:none}
+.event{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 0}
+.event .btn{flex:none;margin-top:8px}
+.when{font-weight:700;font-size:22px;letter-spacing:.08em}
+#map{position:relative;display:block;width:100%;max-width:360px;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:#fff8;box-shadow:0 12px 30px #7a531233}
+#map img{display:block;width:100%;height:100%;object-fit:cover}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:0s!important;transition-delay:0s!important}#effects{display:none}}
+
+#bloom[hidden]{display:none}
+.btn{text-shadow:none}
+/* Haldi screen: the full drawing above, the text on plain paper below it */
+.scene{height:100svh;min-height:480px;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;background:#fdf7ec}
+.scene .art{flex:none;align-self:center;width:min(100%,calc((max(100svh,480px) - 250px) * var(--ratio)));aspect-ratio:var(--ratio);background:var(--art) center/cover;
+--x:linear-gradient(90deg,#0000,#000 4%,#000 96%,#0000);--y:linear-gradient(#000 91%,#0000);-webkit-mask:var(--x),var(--y);-webkit-mask-composite:source-in;mask:var(--x),var(--y);mask-composite:intersect}
+.scene .info{flex:1;justify-content:center;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 16px calc(24px + env(safe-area-inset-bottom));color:#3d1602;font-weight:700;text-align:center;text-shadow:0 1px 0 #fff,0 3px 8px #8a4b0050}
+.scene h2{font-size:clamp(46px,14vw,62px);line-height:1.1;color:#9a3d00;text-shadow:0 2px 0 #fff,0 4px 10px #8a4b0066}
+.scene p{font-size:clamp(18px,5vw,22px)}
+.scene .when{font-size:clamp(26px,8vw,34px)}
+
+@font-face{font-family:Corm;src:url(fonts/serif-italic.woff2) format("woff2");font-style:italic;font-weight:700;font-display:swap}
+#haldi{--ratio:.7467;--art:url(haldi.jpg)}
+#wedding{--ratio:.6709;--art:url(wedding.jpg);background:#fcf6ea}
+.scene#wedding h2{color:#9a1b0c}
+/* last screen: palace drawing across the bottom, poem on a soft paper wash above it */
+/* the screen grows with the text, so no line is cut on any phone */
+footer{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;gap:min(1.8svh,16px);padding:28px 12px min(62vw,270px);text-align:center;
+background:linear-gradient(#fbf4e7 24%,#fbf4e7e6 38%,#fbf4e700 54%),url(palace.jpg) center bottom/100% auto no-repeat,#fbf4e7}
+#poem{width:100%}
+#poem p{text-wrap:balance;overflow-wrap:break-word;margin-bottom:6px;font:italic 700 clamp(18px,5.6vw,26px)/1.45 Corm,Georgia,serif;color:#4d0f06;text-shadow:0 1px 0 #fff,0 0 6px #fbf4e7,0 0 12px #fbf4e7,0 0 18px #fbf4e7}
+.sign{font:700 clamp(30px,min(10vw,5.6svh),42px) Script,cursive;color:#9a1b0c;text-shadow:0 2px 0 #fff,0 0 10px #fbf4e7,0 0 18px #fbf4e7}
+.sign::before{content:"\2740";display:block;font-size:.55em;line-height:1.6;color:#b9701a}
+
+
+/* short screens (small phones, or a file viewer with tall tool bars) */
+@media (max-height:620px){
+h1{font-size:min(14vw,7.6svh)}.msg{font-size:min(4.4vw,2.6svh)}.words{gap:.7svh}
+#count{margin-top:2px}#count div{padding:5px 0 4px}#count b{font-size:20px}
+.scene .art{width:min(100%,calc((max(100svh,480px) - 170px) * var(--ratio)))}
+.scene .info{gap:1px;padding-bottom:10px}.scene h2{font-size:min(12vw,7svh)}.scene p{font-size:min(4.8vw,3.2svh)}.scene .when{font-size:min(6.6vw,4.2svh)}
+}

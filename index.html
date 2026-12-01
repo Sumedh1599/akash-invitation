@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4e3da">
+<title>Akash &amp; Prajakta - Wedding Invitation</title>
+<meta name="robots" content="noindex,nofollow">
+<!-- Link preview picture for WhatsApp -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sumedh1599.github.io/akash-invitation/">
+<meta property="og:image" content="https://sumedh1599.github.io/akash-invitation/preview.jpg">
+<meta property="og:title" content="Akash &amp; Prajakta - Wedding Invitation">
+<meta property="og:description" content="5 December 2026, Pune. Tap to open.">
+<link rel="preload" href="haldi.jpg" as="image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="closed">
+<canvas id="effects" aria-hidden="true"></canvas>
+
+<div id="cover">
+  <div id="card"><div id="stage"><div class="leaf left"></div><div class="leaf right"></div></div></div>
+  <button id="open" aria-label="Tap to open the invitation"></button>
+</div>
+
+<main id="invite" inert>
+  <header class="hero">
+    <div class="words">
+      <h1 class="gold fold"><span data-f="groom"></span><em>&amp;</em><span data-f="bride"></span></h1>
+      <p class="msg gold fold" data-f="line"></p>
+      <p class="date fold" id="mainDate"></p>
+      <p class="time fold" id="mainTime"></p>
+      <p class="venue gold fold" id="mainVenue"></p>
+      <div id="count" class="fold" role="timer" aria-label="Time left until the wedding"></div>
+    </div>
+    <canvas id="bloom" aria-hidden="true"></canvas>
+    <button id="down" aria-label="Scroll down"><span></span><span></span></button>
+  </header>
+  <section id="haldi" class="event scene">
+    <div class="art" role="img" aria-label="Drawing of a couple at a haldi ceremony"></div>
+    <div class="info">
+      <h2 class="reveal">Haldi</h2>
+      <p class="reveal" id="haldiDate"></p>
+      <p class="when reveal" id="haldiTime"></p>
+      <p class="reveal" id="haldiVenue"></p>
+    </div>
+  </section>
+  <section id="wedding" class="event scene">
+    <div class="art" role="img" aria-label="Drawing of a bride and groom"></div>
+    <div class="info">
+      <h2 class="reveal">Wedding</h2>
+      <p class="reveal" id="weddingDate"></p>
+      <p class="when reveal" id="weddingTime"></p>
+      <p class="reveal" id="weddingVenue"></p>
+    </div>
+  </section>
+  <section class="panel">
+    <h2 class="reveal">Event Location</h2>
+    <p class="venue gold reveal" id="mapVenue"></p>
+    <p class="reveal">Tap the map or the button below.<br>Google Maps will open with directions.</p>
+    <a id="map" href="https://www.google.com/maps/search/?api=1&amp;query=Bhondve%20Lawns%2C%20Ravet%2C%20Pune" aria-label="Open the event location in Google Maps">
+      <img src="map.jpg" alt="Map showing Bhondve Lawns, Ravet, Pune">
+    </a>
+    <a id="mapButton" href="https://www.google.com/maps/search/?api=1&amp;query=Bhondve%20Lawns%2C%20Ravet%2C%20Pune" class="btn solid reveal">Open in Google Maps</a>
+  </section>
+  <footer>
+    <div id="poem"></div>
+    <p class="sign reveal" id="sign"></p>
+  </footer>
+</main>
+<audio id="song" src="music.mp3" preload="auto"></audio>
+<script src="config.js"></script>
+<script src="bloom.js"></script>
+<script src="effects.js"></script>
+<script src="card.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
